@@ -74,3 +74,38 @@ footer { text-align: center; padding: 40px; background: #0f172a; color: white; m
     .profile-card, .parcours-container, .contact-container, .form-row { grid-template-columns: 1fr; text-align: center; }
     .info-item { text-align: left; }
 }
+
+/* Corrections : langue, contact, mobile */
+html { scroll-behavior: smooth; }
+section, header { scroll-margin-top: 80px; }
+.lang-switch a { color: #64748b; text-decoration: none; font-weight: 700; padding: 4px 8px; }
+.lang-switch a.active { color: var(--primary); text-decoration: underline; }
+.value a { color: inherit; text-decoration: none; }
+.value { overflow-wrap: anywhere; }
+.form-group { margin-bottom: 15px; min-width: 0; }
+.btn-submit:disabled { opacity: .6; cursor: wait; }
+#form-status { margin-top: 12px; font-weight: 600; text-align: center; }
+#form-status.ok { color: #15803d; }
+#form-status.err { color: #b91c1c; }
+#form-status a { color: var(--primary); }
+
+@media (max-width: 768px) {
+    .nav-container { flex-direction: column; gap: 6px; padding: 0 12px; }
+    .nav-links { flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: .9rem; }
+    section, header { scroll-margin-top: 130px; }
+    .profile-card { flex-direction: column; gap: 20px; }
+    .parcours-container, .contact-container, .form-row { grid-template-columns: minmax(0, 1fr); }
+    .skills-flex, .projets-grid { grid-template-columns: minmax(0, 1fr); }
+    .card { padding: 20px; }
+}
+
+/* Finition professionnelle */
+:root { --primary: #0b5394; --accent: #0b5394; }
+header { background: linear-gradient(135deg, #0f172a, #0b3b6f); color: #fff; }
+header .role-title { color: #bae6fd; }
+header .header-badges span { background: rgba(255,255,255,.12); color: #fff; }
+header .lang-switch a, header .lang-switch a.active { color: #fff; }
+h2::after { content: ""; display: block; width: 56px; height: 4px; margin: 10px auto 0; background: var(--primary); border-radius: 2px; }
+.card { box-shadow: 0 6px 18px rgba(15,23,42,.06); }
+.path-item { border-left: 2px solid #e2e8f0; padding-left: 14px; }
+a:focus-visible, button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
