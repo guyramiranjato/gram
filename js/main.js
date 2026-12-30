@@ -2,7 +2,7 @@
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
-  var EMAIL = 'guy_ramiranjato@yahoo.fr';
+  var EMAIL = 'guyramiranjato@gmail.com';
   var en = document.documentElement.lang === 'en';
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
