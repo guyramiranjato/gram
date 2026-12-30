@@ -14,12 +14,18 @@
   }
 
   // Solution de secours : le visiteur envoie lui-même le message
-  function fallback(data) {
-    show(en ? 'Sending failed. ' : "L'envoi a échoué. ", 'err');
+  function fallback(data, reason) {
+    var text = en ? 'Sending failed. ' : "L'envoi a échoué. ";
+    if (/activat/i.test(reason || '')) {
+      text = en ? 'The form is not activated yet. ' : "Le formulaire n'est pas encore activé. ";
+    } else if (reason) {
+      text += '(' + reason + ') ';
+    }
+    show(text, 'err');
     var link = document.createElement('a');
     link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Portfolio - ' + data.name) +
       '&body=' + encodeURIComponent(data.message + '\n\n' + data.name + ' (' + data.email + ')');
-    link.textContent = (en ? 'Write to ' : 'Écrire à ') + EMAIL;
+    link.textContent = en ? 'Send by e-mail instead' : 'Envoyer par e-mail';
     status.appendChild(link);
   }
 
@@ -41,7 +47,7 @@
         form.reset();
         show(en ? 'Thank you, your message has been sent.' : 'Merci, votre message a bien été envoyé.', 'ok');
       })
-      .catch(function () { fallback(data); })
+      .catch(function (error) { fallback(data, error.message); })
       .finally(function () {
         button.disabled = false;
         button.textContent = label;
