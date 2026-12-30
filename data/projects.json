@@ -1,0 +1,184 @@
+{
+  "services": {
+    "fr": [
+      {
+        "id": "audit-securite",
+        "tag": "Gouvernance & Sécurité",
+        "title": "Audit d'Infrastructure & Durcissement",
+        "summary": "Cartographie des accès, revue Active Directory, durcissement OS Linux/Windows et plan de remédiation priorisé.",
+        "deliverables": [
+          "Rapport d'audit & matrice de risques",
+          "Scripts/runbooks de durcissement",
+          "Restitution DSI & plan d'action"
+        ]
+      },
+      {
+        "id": "deploiement-migration",
+        "tag": "Architecture & MCO",
+        "title": "Déploiement, Migration & PRA/PCA",
+        "summary": "Montée de version, virtualisation/conteneurs, messagerie et automatisation des sauvegardes avec zéro rupture maîtrisée.",
+        "deliverables": [
+          "Architecture technique (DAT)",
+          "Cahier de recette & bascule",
+          "Procédures de restauration testées"
+        ]
+      },
+      {
+        "id": "supervision-n3",
+        "tag": "Exploitation",
+        "title": "Supervision, ITSM & Support N3",
+        "summary": "Mise en place de métrologie, centralisation de logs, portail ticketing et accompagnement d'équipes sur incidents complexes.",
+        "deliverables": [
+          "Tableaux de bord & alertes",
+          "Intégration annuaire / SMTP",
+          "Transfert de compétences"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "id": "audit-securite",
+        "tag": "Governance & Security",
+        "title": "Infrastructure Audit & Hardening",
+        "summary": "Access mapping, Active Directory review, Linux/Windows OS hardening, and prioritized remediation roadmap.",
+        "deliverables": [
+          "Audit report & risk matrix",
+          "Hardening scripts & runbooks",
+          "Executive readout & action plan"
+        ]
+      },
+      {
+        "id": "deploiement-migration",
+        "tag": "Architecture & Ops",
+        "title": "Deployment, Migration & DR/BCP",
+        "summary": "Upgrades, virtualization/containers, messaging, and backup automation with controlled cutover.",
+        "deliverables": [
+          "Technical architecture doc",
+          "UAT & cutover runbook",
+          "Verified restore procedures"
+        ]
+      },
+      {
+        "id": "supervision-n3",
+        "tag": "Operations",
+        "title": "Monitoring, ITSM & L3 Support",
+        "summary": "Metrics setup, log centralization, ticketing workflows, and hands-on escalation support for teams.",
+        "deliverables": [
+          "Dashboards & alert rules",
+          "Directory / SMTP integration",
+          "Knowledge transfer"
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "ad-exchange",
+      "category": "systems",
+      "title_fr": "Active Directory & Exchange Server 2016",
+      "title_en": "Active Directory & Exchange Server 2016",
+      "stack": [
+        "Windows Server",
+        "Active Directory",
+        "Exchange 2016",
+        "PowerShell"
+      ],
+      "context_fr": "Structuration et sécurisation de l'annuaire d'entreprise et de la messagerie sur un périmètre multi-sites.",
+      "context_en": "Structuring and securing enterprise directory services and messaging across a multi-site scope.",
+      "execution_fr": "Déploiement maîtrisé, délégation des droits, contrôle de réplication et scripts PowerShell d'audit et de suivi.",
+      "execution_en": "Controlled rollout, delegated permissions, replication checks, and PowerShell auditing scripts.",
+      "impact_fr": "Exploitation unifiée, traçabilité des habilitations et continuité de messagerie.",
+      "impact_en": "Unified administration, access traceability, and resilient mail operations."
+    },
+    {
+      "id": "supervision-logs",
+      "category": "monitoring",
+      "title_fr": "Centralisation des Logs & Audit d'Accès",
+      "title_en": "Log Centralization & Access Auditing",
+      "stack": [
+        "Graylog",
+        "Checkmk",
+        "Syslog",
+        "Alerting"
+      ],
+      "context_fr": "Besoin de visibilité temps réel sur l'état des serveurs et l'historique des connexions.",
+      "context_en": "Need for real-time server health visibility and authentication log history.",
+      "execution_fr": "Collecte centralisée des journaux serveurs, corrélation d'événements et notifications d'exploitation.",
+      "execution_en": "Centralized log ingestion, event correlation, and operational alerting.",
+      "impact_fr": "Réduction du temps de diagnostic N3 et meilleure conformité d'audit.",
+      "impact_en": "Faster L3 root-cause analysis and stronger audit readiness."
+    },
+    {
+      "id": "itsm-otobo-glpi",
+      "category": "monitoring",
+      "title_fr": "Portails ITSM & Inventaire (OTOBO / GLPI)",
+      "title_en": "ITSM Portals & Asset Inventory (OTOBO / GLPI)",
+      "stack": [
+        "OTOBO",
+        "GLPI",
+        "Linux",
+        "LDAP / SMTP"
+      ],
+      "context_fr": "Industrialisation du traitement des tickets et fiabilisation de l'inventaire parc matériel/logiciel.",
+      "context_en": "Standardizing ticket handling and improving hardware/software asset accuracy.",
+      "execution_fr": "Déploiement, intégration annuaire/messagerie, agents d'inventaire et documentation d'architecture.",
+      "execution_en": "Deployment, directory/mail integration, inventory agents, and architecture documentation.",
+      "impact_fr": "Suivi structuré des demandes et référentiel parc exploitable par la DSI.",
+      "impact_en": "Structured request tracking and an actionable CMDB/inventory baseline."
+    },
+    {
+      "id": "kubernetes-containers",
+      "category": "cloud",
+      "title_fr": "Mise en Ligne d'Applications sur Kubernetes",
+      "title_en": "Application Delivery on Kubernetes",
+      "stack": [
+        "Kubernetes",
+        "Docker",
+        "Reverse Proxy",
+        "CI/CD"
+      ],
+      "context_fr": "Hébergement reproductible et isolé d'applications internes avec montée en charge maîtrisée.",
+      "context_en": "Reproducible, isolated hosting for internal applications with controlled scaling.",
+      "execution_fr": "Conteneurisation, manifests déclaratifs, routage HTTP/TLS et vérification de santé applicative.",
+      "execution_en": "Containerization, declarative manifests, HTTP/TLS routing, and health checks.",
+      "impact_fr": "Déploiements plus fiables et réduction des dérives de configuration.",
+      "impact_en": "More reliable releases and lower configuration drift."
+    },
+    {
+      "id": "wsus-patching",
+      "category": "security",
+      "title_fr": "Déploiement Automatisé des Correctifs (WSUS)",
+      "title_en": "Automated Patch Management (WSUS)",
+      "stack": [
+        "WSUS",
+        "GPO",
+        "Windows Clients",
+        "Servers"
+      ],
+      "context_fr": "Maintien à jour homogène des postes clients et serveurs sans interruption sauvage.",
+      "context_en": "Consistent patching across workstations and servers without disruptive reboots.",
+      "execution_fr": "Segmentation par anneaux de validation, fenêtres de maintenance et suivi de conformité.",
+      "execution_en": "Phased deployment rings, maintenance windows, and compliance reporting.",
+      "impact_fr": "Réduction de la surface d'attaque et maîtrise des redémarrages.",
+      "impact_en": "Reduced attack surface and predictable maintenance cycles."
+    },
+    {
+      "id": "xwiki-pra",
+      "category": "systems",
+      "title_fr": "Base de Connaissances XWiki & Continuité",
+      "title_en": "XWiki Knowledge Base & Continuity",
+      "stack": [
+        "XWiki",
+        "Runbooks",
+        "Sauvegardes",
+        "PRA"
+      ],
+      "context_fr": "Capitalisation des procédures d'exploitation et sécurisation du transfert de compétences.",
+      "context_en": "Capturing operational procedures and safeguarding knowledge transfer.",
+      "execution_fr": "Structuration des fiches techniques, guides de reprise et contrôles périodiques de restauration.",
+      "execution_en": "Structured technical runbooks, recovery guides, and periodic restore checks.",
+      "impact_fr": "Autonomie renforcée des équipes et continuité de service documentée.",
+      "impact_en": "Stronger team autonomy and documented service continuity."
+    }
+  ]
+}

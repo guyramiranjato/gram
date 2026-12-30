@@ -1,56 +1,120 @@
-// Envoi du formulaire de contact via FormSubmit (sans serveur)
 (function () {
-  var form = document.getElementById('contact-form');
+  const lang = document.documentElement.lang === "en" ? "en" : "fr";
+  const servicesGrid = document.getElementById("services-grid");
+  const projectsGrid = document.getElementById("projects-grid");
+  const filterBar = document.getElementById("project-filters");
+
+  let allProjects = [];
+  let activeFilter = "all";
+
+  function renderServices(items) {
+    if (!servicesGrid) return;
+    servicesGrid.innerHTML = items.map(s => `
+      <article class="card">
+        <span class="card-tag">${s.tag}</span>
+        <h3>${s.title}</h3>
+        <p>${s.summary}</p>
+        <ul class="deliverables">
+          ${s.deliverables.map(d => `<li>${d}</li>`).join("")}
+        </ul>
+      </article>
+    `).join("");
+  }
+
+  function renderProjects() {
+    if (!projectsGrid) return;
+    const filtered = activeFilter === "all"
+      ? allProjects
+      : allProjects.filter(p => p.category === activeFilter);
+
+    projectsGrid.innerHTML = filtered.map(p => {
+      const title = lang === "en" ? p.title_en : p.title_fr;
+      const context = lang === "en" ? p.context_en : p.context_fr;
+      const execution = lang === "en" ? p.execution_en : p.execution_fr;
+      const impact = lang === "en" ? p.impact_en : p.impact_fr;
+      return `
+        <article class="card">
+          <h3>${title}</h3>
+          <div class="stack">
+            ${p.stack.map(t => `<span class="chip">${t}</span>`).join("")}
+          </div>
+          <div class="case-steps">
+            <div><strong>${lang === "en" ? "Context:" : "Contexte :"}</strong> ${context}</div>
+            <div><strong>${lang === "en" ? "Execution:" : "Mise en œuvre :"}</strong> ${execution}</div>
+            <div><strong>${lang === "en" ? "Impact:" : "Impact :"}</strong> ${impact}</div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  if (filterBar) {
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      filterBar.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderProjects();
+    });
+  }
+
+  fetch("data/projects.json")
+    .then(r => r.json())
+    .then(data => {
+      renderServices(data.services[lang] || data.services.fr);
+      allProjects = data.projects || [];
+      renderProjects();
+    })
+    .catch(() => {
+      if (projectsGrid) {
+        projectsGrid.innerHTML = `<p class="muted">${lang === "en" ? "Unable to load case studies." : "Impossible de charger les réalisations."}</p>`;
+      }
+    });
+
+  // Contact form handler (FormSubmit with personal email + mailto fallback)
+  const form = document.getElementById("contact-form");
   if (!form) return;
-  var EMAIL = 'guyramiranjato@gmail.com';
-  var en = document.documentElement.lang === 'en';
-  var status = document.getElementById('form-status');
-  var button = form.querySelector('button[type="submit"]');
-  var label = button.textContent;
+  const EMAIL = "guyramiranjato@gmail.com";
+  const status = document.getElementById("form-status");
+  const button = form.querySelector("button[type='submit']");
+  const origLabel = button.textContent;
 
-  function show(text, type) {
-    status.textContent = text;
-    status.className = type || '';
+  function setStatus(msg, type) {
+    status.textContent = msg;
+    status.className = type || "";
   }
 
-  // Solution de secours : le visiteur envoie lui-même le message
-  function fallback(data, reason) {
-    var text = en ? 'Sending failed. ' : "L'envoi a échoué. ";
-    if (/activat/i.test(reason || '')) {
-      text = en ? 'The form is not activated yet. ' : "Le formulaire n'est pas encore activé. ";
-    } else if (reason) {
-      text += '(' + reason + ') ';
-    }
-    show(text, 'err');
-    var link = document.createElement('a');
-    link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Portfolio - ' + data.name) +
-      '&body=' + encodeURIComponent(data.message + '\n\n' + data.name + ' (' + data.email + ')');
-    link.textContent = en ? 'Send by e-mail instead' : 'Envoyer par e-mail';
-    status.appendChild(link);
-  }
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var data = Object.fromEntries(new FormData(form));
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
     button.disabled = true;
-    button.textContent = en ? 'Sending…' : 'Envoi…';
-    show('');
+    button.textContent = lang === "en" ? "Sending…" : "Envoi…";
+    setStatus("", "");
 
-    fetch('https://formsubmit.co/ajax/' + EMAIL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(data)
     })
-      .then(function (response) { return response.json(); })
-      .then(function (result) {
-        if (String(result.success) !== 'true') throw new Error(result.message);
+      .then(res => res.json())
+      .then(res => {
+        if (String(res.success) !== "true") throw new Error(res.message || "Error");
         form.reset();
-        show(en ? 'Thank you, your message has been sent.' : 'Merci, votre message a bien été envoyé.', 'ok');
+        setStatus(lang === "en" ? "Message sent. Thank you." : "Message envoyé. Merci pour votre prise de contact.", "ok");
       })
-      .catch(function (error) { fallback(data, error.message); })
-      .finally(function () {
+      .catch(() => {
+        const subject = encodeURIComponent("Mission IT / Portfolio - " + (data.name || ""));
+        const body = encodeURIComponent((data.message || "") + "\n\n" + (data.name || "") + " (" + (data.email || "") + ")");
+        setStatus(lang === "en" ? "Direct send unavailable. " : "Envoi direct indisponible. ", "err");
+        const a = document.createElement("a");
+        a.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+        a.textContent = lang === "en" ? "Open email client" : "Envoyer par messagerie";
+        a.style.textDecoration = "underline";
+        status.appendChild(a);
+      })
+      .finally(() => {
         button.disabled = false;
-        button.textContent = label;
+        button.textContent = origLabel;
       });
   });
 })();

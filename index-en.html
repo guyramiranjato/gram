@@ -1,240 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Guy Aymard Ramiranjato | Engineer SysAdmin Senior</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guy Aymard Ramiranjato | IT Infrastructure & Systems Consultant</title>
+  <meta name="description" content="Consultant en infrastructure IT, systèmes Linux/Windows, supervision, ITSM et missions freelance. Antananarivo & Remote.">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<nav class="navbar">
-    <div class="nav-container">
-        <span class="nav-logo">GAR.</span>
-        <ul class="nav-links">
-            <li><a href="#header">Home</a></li>
-            <li><a href="#apropos">Profile</a></li>
-            <li><a href="#competences">Expertise</a></li>
-            <li><a href="#parcours">Background</a></li>
-            <li><a href="#projets">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">GRAM<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#realisations">Case Studies</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="lang-pill" href="index.html">FR</a>
+        <a class="lang-pill active" href="index-en.html">EN</a>
+      </div>
     </div>
-</nav>
+  </nav>
 
-<header id="header">
-    <div class="header-content">
-        <div class="lang-switch">
-            <a href="index.html">FR</a> | <a href="index-en.html" class="active">EN</a>
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">IT Infrastructure Consultant • Systems &amp; Security</div>
+        <h1>Hardening, stabilizing, and scaling mission-critical infrastructure.</h1>
+        <p class="lead">
+          Guy Aymard Ramiranjato — Senior Systems Administrator and freelance consultant based in Antananarivo (on-site &amp; remote). Audits, migrations, monitoring, ITSM, and L3 escalation.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Scope a Mission</a>
+          <a class="btn btn-ghost" href="cv/curriculumvitae.pdf" download>Download CV (FR)</a>
+          <a class="btn btn-ghost" href="https://github.com/guyramiranjato/gram" target="_blank" rel="noopener">GitHub GRAM</a>
         </div>
-        <h1>Guy Aymard Ramiranjato</h1>
-        <p class="role-title">Senior IT Systems Engineer</p>
-        <div class="header-badges">
-            <span><i class="fas fa-server"></i> Windows & Linux Expert</span>
-            <span><i class="fas fa-infinity"></i> CI/CD & Kubernetes</span>
-            <span><i class="fas fa-shield-alt"></i> Security & DRP</span>
+        <div class="hero-kpis">
+          <div class="kpi"><strong>Linux &amp; Windows</strong><span>AD, Exchange, RHEL, Ubuntu</span></div>
+          <div class="kpi"><strong>Obs. &amp; ITSM</strong><span>Checkmk, Graylog, OTOBO, GLPI</span></div>
+          <div class="kpi"><strong>Résilience</strong><span>Sauvegardes, PRA, automatisation</span></div>
         </div>
-        <div class="hero-buttons">
-            <a class="hero-btn main" href="#contact"><i class="fas fa-paper-plane"></i> Contact me</a>
-            <a class="hero-btn" href="#projets"><i class="fas fa-folder-open"></i> My projects</a>
-            <a class="hero-btn" href="cv/curriculumvitae-en.pdf" download><i class="fas fa-download"></i> Download resume</a>
+      </div>
+      <aside class="profile-card">
+        <img src="images/profile.png" alt="Guy Aymard Ramiranjato">
+        <div class="profile-meta">
+          <span><i class="status-dot"></i>Available for select engagements</span>
+          <span>Antananarivo / Remote</span>
         </div>
+      </aside>
     </div>
-</header>
+  </header>
 
-<main>
-    <section id="apropos">
-        <div class="profile-card card">
-            <div class="profile-left">
-                <img src="images/profile.png" alt="Guy Aymard" class="profile-img">
-                <h3 class="profile-name">Guy Aymard</h3>
-                <div class="profile-socials">
-                    <a href="https://www.linkedin.com/in/guy-aymard-ramiranjato-a56708143/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" style="color:var(--primary)"></i></a>
-                    <a href="https://github.com/guyramiranjato" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" style="color:var(--primary)"></i></a>
-                </div>
-            </div>
-            <div class="profile-right">
-                <h3><i class="fas fa-user-tie icon-blue"></i> Me in a few words</h3>
-                <p>Passionate and experienced System Administrator specialized in managing, maintaining, and optimizing critical IT infrastructures. Advanced skills in hybrid administration, virtualization, and high availability.</p>
-                <p>In-depth expertise in messaging (Exchange 2016), Tier 3 support, and automated deployment via Jenkins on Kubernetes.</p>
-                <div class="cv-details-grid">
-                    <div class="cv-detail-item"><strong>Languages:</strong> Malagasy (Native), French (Fluent), English (Technical)</div>
-                    <div class="cv-detail-item"><strong>Interests:</strong> Sports, Travel, New Technologies</div>
-                </div>
-                <a href="cv/curriculumvitae-en.pdf" target="_blank" rel="noopener" class="btn-cv">📄 Download Full Resume (PDF)</a>
-            </div>
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Freelance Services</h2>
+          <p>Scoped engagements with verifiable deliverables for SMBs, mid-market teams, and IT leaders.</p>
         </div>
-    </section>
+        <a class="btn btn-ghost" href="#contact">Request a Quote</a>
+      </div>
+      <div class="grid-3" id="services-grid"></div>
+    </div>
+  </section>
 
-    <section id="competences">
-        <h2>Technical Expertise</h2>
-        <div class="skills-flex">
-            <div class="card skill-group">
-                <h4><i class="fas fa-cogs icon-blue"></i> Systems & DevOps</h4>
-                <div class="tags">
-                    <span>Windows Server (2008-2022)</span><span>Debian / CentOS</span>
-                    <span>Docker / Kubernetes</span><span>Jenkins / Git</span>
-                    <span>Shell / Bash</span><span>Active Directory / LDAP</span>
-                </div>
-            </div>
-            <div class="card skill-group">
-                <h4><i class="fas fa-network-wired icon-blue"></i> Network & Mail</h4>
-                <div class="tags">
-                    <span>Exchange 2016</span><span>Postfix</span><span>Skype for Business</span>
-                    <span>VPN / VLAN</span><span>QoS / SNMP</span><span>DNS / DHCP</span>
-                </div>
-            </div>
-            <div class="card skill-group">
-                <h4><i class="fas fa-shield-alt icon-blue"></i> Monitoring & Tools</h4>
-                <div class="tags">
-                    <span>Zabbix / Nagios</span><span>Grafana / Centreon</span><span>Prtg / OpManager</span>
-                    <span>Veeam / Symantec</span><span>GLPI / Fusion Inventory</span><span>Mantis / Helpdesk</span>
-                </div>
-            </div>
+  <section class="section" id="realisations">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Case Studies Techniques</h2>
+          <p>Structured case studies: context, execution, and operational impact.</p>
         </div>
-    </section>
+      </div>
+      <div class="filters" id="project-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="systems">Systems</button>
+        <button class="filter-btn" data-filter="security">Security</button>
+        <button class="filter-btn" data-filter="monitoring">Monitoring &amp; ITSM</button>
+        <button class="filter-btn" data-filter="cloud">Containers</button>
+      </div>
+      <div class="grid-2" id="projects-grid"></div>
+    </div>
+  </section>
 
-    <section id="parcours">
-        <h2>Academic and Professional Background</h2>
-        <div class="parcours-container">
-            <div class="card">
-                <div class="path-header"><i class="fas fa-briefcase icon-blue"></i> Work Experience</div>
-                <!-- TO ADD AN ENTRY: copy the block below, paste it outside this comment (just after it) and edit it
-                <div class="path-item">
-                    <p class="text-blue">MM/YYYY - MM/YYYY</p>
-                    <p><strong>Role | Client</strong></p>
-                    <small>What you did.</small>
-                </div>
-                -->
-                <div class="path-item">
-                    <p class="text-blue">08/2022 - Present</p>
-                    <p><strong>Senior System Administrator | BASAN Group</strong></p>
-                    <small>Exchange 2016 maintenance, Kubernetes deployment via Jenkins, Tier 3 support.</small>
-                </div>
-                <div class="path-item">
-                    <p class="text-blue">2017 - 07/2022</p>
-                    <p><strong>Systems & Network Engineer | NUMEN</strong></p>
-                    <small>Critical infrastructure, VMware/Hyper-V virtualization, ISA security management.</small>
-                </div>
-                <div class="path-item">
-                    <p class="text-blue">Freelance</p>
-                    <p><strong>GLPI Expert | INGEDATA</strong></p>
-                    <small>Full implementation and audit of GLPI + Fusion Inventory.</small>
-                </div>
-                <div class="path-item">
-                    <p class="text-blue">2011 - 2017</p>
-                    <p><strong>IT Technician | NUMEN Madagascar</strong></p>
-                    <small>User support, monitoring, data backup and restoration.</small>
-                </div>
-            </div>
-            <div class="card">
-                <div class="path-header"><i class="fas fa-graduation-cap icon-blue"></i> Education & Trainings</div>
-                <!-- TO ADD AN ENTRY: copy the block below, paste it outside this comment (just after it) and edit it
-                <div class="path-item">
-                    <p class="text-blue">YEAR</p>
-                    <p><strong>Title</strong></p>
-                    <p class="text-muted">Organisation</p>
-                </div>
-                -->
-                <div class="path-item">
-                    <p class="text-blue">December 2025</p>
-                    <p><strong>Positive Management</strong></p>
-                    <p class="text-muted">Leadership and Team Management Training</p>
-                </div>
-                <div class="path-item">
-                    <p class="text-blue">October 2024</p>
-                    <p><strong>MS Exchange Server 2016 Administration</strong></p>
-                    <p class="text-muted">Mindtech Training</p>
-                </div>
-                <div class="path-item">
-                    <p class="text-blue">2019</p>
-                    <p><strong>Master’s in IT Systems and Networks</strong></p>
-                    <p class="text-muted">CNTEMAD University</p>
-                </div>
-                <div class="path-item">
-                    <p class="text-blue">January 2018</p>
-                    <p><strong>Linux CentOS System Administration</strong></p>
-                    <p class="text-muted">IT University</p>
-                </div>
-                <div class="path-item">
-                    <p class="text-blue">Certification</p>
-                    <p><strong>Internal Quality Auditor (ISO 9001)</strong></p>
-                    <p class="text-muted">Culture et Excellence</p>
-                </div>
-            </div>
+  <section class="section" id="cv">
+    <div class="container">
+      <div class="cv-box">
+        <div>
+          <h2>Resume &amp; Credentials</h2>
+          <p style="color: var(--muted); max-width: 56ch; margin-top: 6px;">
+            Master Informatique Systems et Réseaux (CNTEMAD), expérience confirmée en administration systèmes, supervision, automatisation PowerShell et formation technique.
+          </p>
         </div>
-    </section>
-
-    <section id="projets">
-        <h2>Key Projects</h2>
-        <div class="projets-grid">
-            <div class="card">
-                <h4>Active Directory and Exchange 2016</h4>
-                <p>Full implementation of a new Active Directory architecture and Exchange 2016 server.</p>
-            </div>
-            <div class="card">
-                <h4>XWiki Platform</h4>
-                <p>Setup of XWiki platform for procedure documentation and knowledge base.</p>
-            </div>
-            <div class="card">
-                <h4>Kubernetes</h4>
-                <p>Production deployment of BASAN group's internal applications.</p>
-            </div>
-            <div class="card">
-                <h4>Graylog</h4>
-                <p>Server access audit and centralized logging system.</p>
-            </div>
-            <div class="card">
-                <h4>WSUS</h4>
-                <p>Deployment of automatic updates for client PCs and servers.</p>
-            </div>
-            <div class="card">
-                <h4>GLPI</h4>
-                <p>Ticketing and inventory system using the GLPI agent on clients.</p>
-            </div>
+        <div class="cv-actions">
+          <a class="btn btn-primary" href="cv/curriculumvitae.pdf" download>French CV (PDF)</a>
+          <a class="btn btn-ghost" href="cv/curriculumvitae-en.pdf" download>English CV (PDF)</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="contact">
-        <h2>Get in Touch</h2>
-        <div class="contact-container">
-            <div class="card contact-form">
-                <form id="contact-form" action="https://formsubmit.co/guyramiranjato@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="New message from the portfolio">
-                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-                    <div class="form-row">
-                        <div class="form-group"><label for="nom">Name</label><input type="text" id="nom" name="name" placeholder="Your name" autocomplete="name" required></div>
-                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required></div>
-                    </div>
-                    <div class="form-group"><label for="msg">Message</label><textarea id="msg" name="message" rows="4" placeholder="How can I help you?" required></textarea></div>
-                    <button type="submit" class="btn-submit">Send message</button>
-                    <p id="form-status" role="status" aria-live="polite"></p>
-                </form>
-            </div>
-            <div class="contact-sidebar">
-                <div class="card info-box">
-                    <div class="side-buttons">
-                        <a class="side-btn wa" href="https://wa.me/261349043338" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-                        <a class="side-btn in" href="https://www.linkedin.com/in/guy-aymard-ramiranjato-a56708143/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    </div>
-                    <div class="info-item"><i class="fas fa-phone"></i><div><span class="label">Phone:</span><span class="value"><a href="tel:+261349043338">034 90 433 38</a> / <a href="tel:+261328410408">032 84 104 08</a></span></div></div>
-                </div>
-            </div>
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Contact &amp; Scoping</h2>
+          <p>Share your scope, timeline constraints, or audit request.</p>
         </div>
-    </section>
-</main>
+      </div>
+      <div class="contact-grid">
+        <form class="card" id="contact-form" action="https://formsubmit.co/guyramiranjato@gmail.com" method="POST">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="form-row">
+            <div>
+              <label for="name">Name / Organization</label>
+              <input id="name" name="name" type="text" required placeholder="Your name">
+            </div>
+            <div>
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" required placeholder="name@company.com">
+            </div>
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label for="message">Engagement context</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Scope, goals, target timeline..."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send Inquiry</button>
+          <div id="form-status" role="status"></div>
+        </form>
 
-<div class="floating">
-    <a href="https://wa.me/261349043338" target="_blank" rel="noopener" class="wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    <a href="#header" class="up" aria-label="Back to top">↑</a>
-</div>
+        <div class="card">
+          <h3>Direct Contact</h3>
+          <ul class="info-list">
+            <li><span>E-mail</span><strong>guyramiranjato@gmail.com</strong></li>
+            <li><span>Téléphone / WhatsApp</span><strong>+261 34 90 433 38</strong></li>
+            <li><span>Location</span><strong>Antananarivo, Madagascar (Remote available)</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<footer>
-    <p>© 2026 – Guy Aymard Ramiranjato | Infrastructure & DevOps Expert</p>
-</footer>
+  <footer>
+    <div class="container">GRAM — Guy Aymard Ramiranjato • IT Infrastructure Portfolio &amp; Advisory</div>
+  </footer>
 
-<script src="js/main.js"></script>
-
+  <script src="js/main.js"></script>
 </body>
 </html>
